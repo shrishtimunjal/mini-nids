@@ -1,0 +1,17 @@
+Mini NIDS live mode
+Monitoring live IPv4 traffic plus TCP SYN and ICMP sweep patterns.
+
+[TRAFFIC] TCP  | 192.168.1.5:52344 -> 142.250.195.78:443 | Flags=PA
+[TRAFFIC] UDP  | 192.168.1.5:55123 -> 8.8.8.8:53
+[TRAFFIC] ICMP | 192.168.1.5 -> 192.168.1.1 | Type=8 Code=0
+[INFO] Analysed 100 packets...
+
+When suspicious activity crosses a threshold:
+
+HIGH ALERT: PORT_SCAN
+Source IP : 192.168.1.50
+Details   : 10 unique destination ports within 10s
+
+MEDIUM ALERT: ICMP_SWEEP
+Source IP : 192.168.1.77
+Details   : 6 unique targets within 10s
